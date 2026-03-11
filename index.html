@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧙‍♀️ Конструктор персонажей для нейросети</title>
+    <title>⚔️ Конструктор персонажей (мужские/женские) для нейросети</title>
     <style>
         * {
             margin: 0;
@@ -13,13 +13,13 @@
         }
         
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
             min-height: 100vh;
             padding: 20px;
         }
         
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             background: white;
             border-radius: 20px;
@@ -28,7 +28,7 @@
         }
         
         .header {
-            background: linear-gradient(135deg, #845ec2 0%, #d65f8c 100%);
+            background: linear-gradient(135deg, #2c3e50 0%, #2980b9 100%);
             color: white;
             padding: 30px;
             text-align: center;
@@ -43,6 +43,60 @@
         .header p {
             font-size: 1.2em;
             opacity: 0.9;
+        }
+        
+        .gender-selector {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0 20px;
+        }
+        
+        .gender-btn {
+            padding: 20px 40px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .gender-btn.female {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+        }
+        
+        .gender-btn.female:hover {
+            background: linear-gradient(135deg, #ff5252, #ff7676);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+        }
+        
+        .gender-btn.female.selected {
+            background: linear-gradient(135deg, #ff3b3b, #ff6b6b);
+            box-shadow: 0 0 30px #ff6b6b;
+            transform: scale(1.05);
+        }
+        
+        .gender-btn.male {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .gender-btn.male:hover {
+            background: linear-gradient(135deg, #2980b9, #21618c);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(52,152,219,0.4);
+        }
+        
+        .gender-btn.male.selected {
+            background: linear-gradient(135deg, #21618c, #2980b9);
+            box-shadow: 0 0 30px #3498db;
+            transform: scale(1.05);
         }
         
         .constructor {
@@ -69,7 +123,7 @@
             color: #4a4a4a;
             margin-bottom: 20px;
             font-size: 1.8em;
-            border-bottom: 3px solid #845ec2;
+            border-bottom: 3px solid #3498db;
             padding-bottom: 10px;
         }
         
@@ -79,7 +133,7 @@
             padding: 20px;
             margin-bottom: 25px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            border-left: 5px solid #845ec2;
+            border-left: 5px solid #3498db;
         }
         
         .category h3 {
@@ -92,7 +146,7 @@
         }
         
         .category h3 i {
-            color: #845ec2;
+            color: #3498db;
             font-style: normal;
             font-size: 1.2em;
         }
@@ -123,9 +177,9 @@
         }
         
         .option-btn.selected {
-            background: #845ec2;
+            background: #3498db;
             color: white;
-            border-color: #6b4b9b;
+            border-color: #2980b9;
             transform: scale(1.02);
         }
         
@@ -141,7 +195,7 @@
             color: #4a4a4a;
             margin-bottom: 20px;
             font-size: 1.8em;
-            border-bottom: 3px solid #d65f8c;
+            border-bottom: 3px solid #3498db;
             padding-bottom: 10px;
         }
         
@@ -153,7 +207,7 @@
             margin-bottom: 25px;
             min-height: 200px;
             position: relative;
-            border: 2px dashed #845ec2;
+            border: 2px dashed #3498db;
         }
         
         .prompt-text {
@@ -175,7 +229,6 @@
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            border: none;
             width: 100%;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -184,12 +237,7 @@
         .copy-btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-            background: linear-gradient(135deg, #00b09b, #96c93d);
             filter: brightness(1.1);
-        }
-        
-        .copy-btn:active {
-            transform: translateY(0);
         }
         
         .selected-options {
@@ -220,7 +268,7 @@
         }
         
         .reset-btn {
-            background: #ff6b6b;
+            background: #e74c3c;
             color: white;
             border: none;
             padding: 10px 20px;
@@ -232,24 +280,49 @@
         }
         
         .reset-btn:hover {
-            background: #ff5252;
+            background: #c0392b;
             transform: scale(1.05);
         }
         
         .footer {
-            background: #2d3436;
+            background: #2c3e50;
             color: white;
             text-align: center;
             padding: 20px;
             font-size: 0.9em;
+        }
+        
+        .gender-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .gender-badge.female {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .gender-badge.male {
+            background: #3498db;
+            color: white;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>✨ Конструктор фэнтези-персонажей ✨</h1>
-            <p>Собери свой идеальный промт для нейросети</p>
+            <h1>⚔️ Конструктор фэнтези-персонажей ⚔️</h1>
+            <p>Мужские и женские образы для нейросетей</p>
+            
+            <!-- Выбор пола -->
+            <div class="gender-selector">
+                <button class="gender-btn female" id="genderFemale" data-gender="female">👸 Женский</button>
+                <button class="gender-btn male" id="genderMale" data-gender="male">👑 Мужской</button>
+            </div>
         </div>
         
         <div class="constructor">
@@ -257,75 +330,36 @@
             <div class="options-panel">
                 <h2>🎨 Выбери параметры</h2>
                 
-                <!-- Тип персонажа -->
+                <!-- Тип персонажа (будет меняться в зависимости от пола) -->
                 <div class="category">
-                    <h3><i>⚔️</i> 1. Тип персонажа (роль)</h3>
-                    <div class="options-grid" id="roleOptions">
-                        <button class="option-btn" data-category="role" data-value="королева">👑 Королева</button>
-                        <button class="option-btn" data-category="role" data-value="императрица">👸 Императрица</button>
-                        <button class="option-btn" data-category="role" data-value="воительница">⚔️ Воительница</button>
-                        <button class="option-btn" data-category="role" data-value="рыцарь">🛡️ Рыцарь</button>
-                        <button class="option-btn" data-category="role" data-value="волшебница">🔮 Волшебница</button>
-                        <button class="option-btn" data-category="role" data-value="колдунья">🌙 Колдунья</button>
-                        <button class="option-btn" data-category="role" data-value="охотница">🏹 Охотница</button>
-                        <button class="option-btn" data-category="role" data-value="следопыт">🌲 Следопыт</button>
-                    </div>
+                    <h3><i>⚔️</i> 1. Тип персонажа <span id="roleGenderBadge" class="gender-badge female">Женский</span></h3>
+                    <div class="options-grid" id="roleOptions"></div>
                 </div>
                 
                 <!-- Волосы -->
                 <div class="category">
-                    <h3><i>💇‍♀️</i> 2. Волосы</h3>
+                    <h3><i>💇</i> 2. Волосы</h3>
                     
                     <h4 style="margin: 10px 0 5px; color: #666;">Длина:</h4>
-                    <div class="options-grid" id="hairLengthOptions">
-                        <button class="option-btn" data-category="hairLength" data-value="длинные волосы до пояса">📏 До пояса</button>
-                        <button class="option-btn" data-category="hairLength" data-value="очень длинные волосы до пола">📐 До пола</button>
-                        <button class="option-btn" data-category="hairLength" data-value="волосы средней длины">✨ Средние</button>
-                    </div>
+                    <div class="options-grid" id="hairLengthOptions"></div>
                     
                     <h4 style="margin: 10px 0 5px; color: #666;">Прическа:</h4>
-                    <div class="options-grid" id="hairStyleOptions">
-                        <button class="option-btn" data-category="hairStyle" data-value="распущены">💨 Распущены</button>
-                        <button class="option-btn" data-category="hairStyle" data-value="в высоком хвосте">🦊 В хвосте</button>
-                        <button class="option-btn" data-category="hairStyle" data-value="в косе">🌾 В косе</button>
-                        <button class="option-btn" data-category="hairStyle" data-value="струятся по ветру">🌪️ По ветру</button>
-                    </div>
+                    <div class="options-grid" id="hairStyleOptions"></div>
                     
                     <h4 style="margin: 10px 0 5px; color: #666;">Цвет:</h4>
-                    <div class="options-grid" id="hairColorOptions">
-                        <button class="option-btn" data-category="hairColor" data-value="золотистые">✨ Золотые</button>
-                        <button class="option-btn" data-category="hairColor" data-value="серебристые">🌟 Серебро</button>
-                        <button class="option-btn" data-category="hairColor" data-value="огненно-рыжие">🔥 Рыжие</button>
-                        <button class="option-btn" data-category="hairColor" data-value="черные как смоль">🖤 Черные</button>
-                        <button class="option-btn" data-category="hairColor" data-value="фиолетовые">💜 Фиолетовые</button>
-                        <button class="option-btn" data-category="hairColor" data-value="пепельно-розовые">🌸 Пепельно-розовые</button>
-                    </div>
+                    <div class="options-grid" id="hairColorOptions"></div>
                 </div>
                 
                 <!-- Одежда по типам -->
                 <div class="category">
-                    <h3><i>👗</i> 3. Одежда (выбери под свой тип)</h3>
-                    <div class="options-grid" id="clothingOptions">
-                        <button class="option-btn" data-category="clothing" data-value="роскошное королевское платье из бархата">👑 Королевское платье</button>
-                        <button class="option-btn" data-category="clothing" data-value="боевые доспехи с золотой гравировкой">⚔️ Боевые доспехи</button>
-                        <button class="option-btn" data-category="clothing" data-value="струящееся шелковое платье со звездами">✨ Магическое платье</button>
-                        <button class="option-btn" data-category="clothing" data-value="облегающая кожаная куртка с плащом">🏹 Одежда охотницы</button>
-                        <button class="option-btn" data-category="clothing" data-value="длинная мантия с капюшоном">🔮 Мантия</button>
-                    </div>
+                    <h3><i>👗</i> 3. Одежда</h3>
+                    <div class="options-grid" id="clothingOptions"></div>
                 </div>
                 
                 <!-- Атрибуты -->
                 <div class="category">
                     <h3><i>🔮</i> 4. Атрибуты</h3>
-                    <div class="options-grid" id="attributeOptions">
-                        <button class="option-btn" data-category="attribute" data-value="корона на голове">👑 Корона</button>
-                        <button class="option-btn" data-category="attribute" data-value="скипетр и держава">⚜️ Скипетр</button>
-                        <button class="option-btn" data-category="attribute" data-value="обнаженный меч">🗡️ Меч</button>
-                        <button class="option-btn" data-category="attribute" data-value="волшебный посох">🔮 Посох</button>
-                        <button class="option-btn" data-category="attribute" data-value="лук и стрелы">🏹 Лук</button>
-                        <button class="option-btn" data-category="attribute" data-value="магический кристалл">💎 Кристалл</button>
-                        <button class="option-btn" data-category="attribute" data-value="магический зверь рядом">🐺 Зверь</button>
-                    </div>
+                    <div class="options-grid" id="attributeOptions"></div>
                 </div>
                 
                 <!-- Атмосфера -->
@@ -338,6 +372,8 @@
                         <button class="option-btn" data-category="atmosphere" data-value="поза величественная">👑 Величие</button>
                         <button class="option-btn" data-category="atmosphere" data-value="поза боевая">⚔️ Боевая поза</button>
                         <button class="option-btn" data-category="atmosphere" data-value="взгляд уверенный">👁️ Уверенный взгляд</button>
+                        <button class="option-btn" data-category="atmosphere" data-value="взгляд суровый">😠 Суровый взгляд</button>
+                        <button class="option-btn" data-category="atmosphere" data-value="вокруг тьма и дым">🌑 Тьма</button>
                     </div>
                 </div>
                 
@@ -350,7 +386,7 @@
                 
                 <div class="prompt-box">
                     <div class="prompt-text" id="promptDisplay">
-                        Нажми на кнопки слева, чтобы собрать своего персонажа...
+                        Выбери пол и параметры персонажа...
                     </div>
                 </div>
                 
@@ -368,12 +404,15 @@
         </div>
         
         <div class="footer">
-            <p>💡 Просто выбирай параметры слева — промт собирается автоматически!</p>
+            <p>💡 Выбери пол персонажа, затем настраивай параметры</p>
             <p>Для нейросетей: Midjourney, Stable Diffusion, DALL-E, Kandinsky</p>
         </div>
     </div>
     
     <script>
+        // Текущий выбранный пол
+        let currentGender = 'female';
+        
         // Объект для хранения всех выбранных значений
         const selections = {
             role: null,
@@ -385,52 +424,268 @@
             atmosphere: []
         };
         
-        // Получаем все кнопки
-        const optionBtns = document.querySelectorAll('.option-btn');
-        const promptDisplay = document.getElementById('promptDisplay');
-        const selectedTags = document.getElementById('selectedTags');
-        const copyBtn = document.getElementById('copyBtn');
-        const resetBtn = document.getElementById('resetBtn');
+        // База данных опций для женских и мужских персонажей
+        const optionsDB = {
+            female: {
+                base: "Красивая девушка",
+                roles: [
+                    { value: "королева", label: "👑 Королева" },
+                    { value: "императрица", label: "👸 Императрица" },
+                    { value: "воительница", label: "⚔️ Воительница" },
+                    { value: "рыцарь", label: "🛡️ Рыцарь" },
+                    { value: "паладин", label: "✨ Паладин" },
+                    { value: "волшебница", label: "🔮 Волшебница" },
+                    { value: "колдунья", label: "🌙 Колдунья" },
+                    { value: "ведьма", label: "🧙 Ведьма" },
+                    { value: "охотница", label: "🏹 Охотница" },
+                    { value: "следопыт", label: "🌲 Следопыт" },
+                    { value: "амазонка", label: "🏺 Амазонка" },
+                    { value: "бард", label: "🎵 Бард" },
+                    { value: "жрица", label: "🙏 Жрица" }
+                ],
+                hairLength: [
+                    { value: "короткие волосы", label: "✂️ Короткие" },
+                    { value: "волосы средней длины", label: "✨ Средние" },
+                    { value: "длинные волосы до пояса", label: "📏 До пояса" },
+                    { value: "очень длинные волосы до пола", label: "📐 До пола" }
+                ],
+                hairStyle: [
+                    { value: "распущены", label: "💨 Распущены" },
+                    { value: "в высоком хвосте", label: "🦊 В хвосте" },
+                    { value: "в косе", label: "🌾 В косе" },
+                    { value: "собраны в пучок", label: "🥨 В пучке" },
+                    { value: "струятся по ветру", label: "🌪️ По ветру" },
+                    { value: "с челкой", label: "👧 С челкой" }
+                ],
+                hairColor: [
+                    { value: "золотистые", label: "✨ Золотые" },
+                    { value: "серебристые", label: "🌟 Серебро" },
+                    { value: "огненно-рыжие", label: "🔥 Рыжие" },
+                    { value: "черные как смоль", label: "🖤 Черные" },
+                    { value: "фиолетовые", label: "💜 Фиолетовые" },
+                    { value: "синие", label: "💙 Синие" },
+                    { value: "пепельно-розовые", label: "🌸 Пепельно-розовые" },
+                    { value: "белоснежные", label: "⚪ Белые" },
+                    { value: "каштановые", label: "🤎 Каштановые" },
+                    { value: "медные", label: "🥉 Медные" }
+                ],
+                clothing: [
+                    { value: "роскошное королевское платье из бархата с золотой вышивкой", label: "👑 Королевское платье" },
+                    { value: "боевые доспехи с золотой гравировкой и красный плащ", label: "⚔️ Боевые доспехи" },
+                    { value: "струящееся шелковое платье со звездами и рунами", label: "✨ Магическое платье" },
+                    { value: "облегающая кожаная куртка с плащом и высокие сапоги", label: "🏹 Одежда охотницы" },
+                    { value: "длинная мантия с капюшоном, расшитая звездами", label: "🔮 Мантия" },
+                    { value: "легкая туника и кожаные штаны", label: "🌿 Походная одежда" },
+                    { value: "церемониальные доспехи жрицы", label: "🙏 Одеяние жрицы" }
+                ],
+                attribute: [
+                    { value: "корона на голове", label: "👑 Корона" },
+                    { value: "скипетр и держава", label: "⚜️ Скипетр" },
+                    { value: "обнаженный меч", label: "🗡️ Меч" },
+                    { value: "волшебный посох", label: "🔮 Посох" },
+                    { value: "лук и стрелы", label: "🏹 Лук" },
+                    { value: "магический кристалл", label: "💎 Кристалл" },
+                    { value: "магический зверь рядом", label: "🐺 Зверь" },
+                    { value: "боевой топор", label: "🪓 Топор" },
+                    { value: "щит с гербом", label: "🛡️ Щит" },
+                    { value: "книга заклинаний", label: "📖 Книга" }
+                ]
+            },
+            male: {
+                base: "Красивый мужчина",
+                roles: [
+                    { value: "король", label: "👑 Король" },
+                    { value: "император", label: "👑 Император" },
+                    { value: "воин", label: "⚔️ Воин" },
+                    { value: "рыцарь", label: "🛡️ Рыцарь" },
+                    { value: "паладин", label: "✨ Паладин" },
+                    { value: "волшебник", label: "🔮 Волшебник" },
+                    { value: "колдун", label: "🌙 Колдун" },
+                    { value: "маг", label: "🧙 Маг" },
+                    { value: "охотник", label: "🏹 Охотник" },
+                    { value: "следопыт", label: "🌲 Следопыт" },
+                    { value: "варвар", label: "💪 Варвар" },
+                    { value: "бард", label: "🎵 Бард" },
+                    { value: "жрец", label: "🙏 Жрец" }
+                ],
+                hairLength: [
+                    { value: "короткие волосы", label: "✂️ Короткие" },
+                    { value: "волосы средней длины", label: "✨ Средние" },
+                    { value: "длинные волосы", label: "📏 Длинные" },
+                    { value: "очень длинные волосы", label: "📐 Очень длинные" }
+                ],
+                hairStyle: [
+                    { value: "распущены", label: "💨 Распущены" },
+                    { value: "собраны в хвост", label: "🦊 В хвосте" },
+                    { value: "зачесаны назад", label: "👨 Зачесаны" },
+                    { value: "с легкой небритостью", label: "🧔 С щетиной" },
+                    { value: "с бородой", label: "🧔 С бородой" },
+                    { value: "струятся по ветру", label: "🌪️ По ветру" }
+                ],
+                hairColor: [
+                    { value: "золотистые", label: "✨ Золотые" },
+                    { value: "серебристые", label: "🌟 Серебро" },
+                    { value: "огненно-рыжие", label: "🔥 Рыжие" },
+                    { value: "черные как смоль", label: "🖤 Черные" },
+                    { value: "темно-каштановые", label: "🤎 Каштановые" },
+                    { value: "русые", label: "🌾 Русые" },
+                    { value: "седые", label: "👨‍🦳 Седые" },
+                    { value: "пепельные", label: "🌫️ Пепельные" }
+                ],
+                clothing: [
+                    { value: "роскошный королевский костюм из бархата с золотым шитьем и мантия", label: "👑 Королевский костюм" },
+                    { value: "тяжелые боевые доспехи с плащом и наплечниками", label: "⚔️ Тяжелые доспехи" },
+                    { value: "мантий волшебника со звездами и рунами", label: "🔮 Мантия мага" },
+                    { value: "кожаная броня охотника с плащом", label: "🏹 Одежда охотника" },
+                    { value: "походная одежда: рубаха, штаны, сапоги", label: "🌿 Походная одежда" },
+                    { value: "церемониальные доспехи стража", label: "🛡️ Доспехи стража" },
+                    { value: "одеяние жреца с символом веры", label: "🙏 Одеяние жреца" }
+                ],
+                attribute: [
+                    { value: "корона на голове", label: "👑 Корона" },
+                    { value: "скипетр", label: "⚜️ Скипетр" },
+                    { value: "обнаженный меч", label: "🗡️ Меч" },
+                    { value: "двуручный меч", label: "⚔️ Двуручный меч" },
+                    { value: "волшебный посох", label: "🔮 Посох" },
+                    { value: "лук и стрелы", label: "🏹 Лук" },
+                    { value: "боевой топор", label: "🪓 Топор" },
+                    { value: "щит и меч", label: "🛡️ Щит и меч" },
+                    { value: "магический кристалл", label: "💎 Кристалл" },
+                    { value: "боевой молот", label: "🔨 Молот" }
+                ]
+            }
+        };
         
-        // Обработчик клика по кнопкам
-        optionBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                const category = this.dataset.category;
-                const value = this.dataset.value;
-                
-                // Для атмосферы можно выбирать несколько
-                if (category === 'atmosphere') {
-                    this.classList.toggle('selected');
-                    
-                    if (this.classList.contains('selected')) {
-                        selections.atmosphere.push(value);
-                    } else {
-                        const index = selections.atmosphere.indexOf(value);
-                        if (index > -1) selections.atmosphere.splice(index, 1);
-                    }
-                } else {
-                    // Для остальных категорий - только один выбор
-                    // Убираем выделение у всех кнопок в этой категории
-                    document.querySelectorAll(`.option-btn[data-category="${category}"]`).forEach(btn => {
-                        btn.classList.remove('selected');
-                    });
-                    
-                    // Выделяем текущую кнопку
-                    this.classList.add('selected');
-                    
-                    // Сохраняем значение
-                    selections[category] = value;
-                }
-                
-                // Обновляем промт и теги
-                updatePrompt();
-                updateTags();
+        // Элементы DOM
+        const genderFemale = document.getElementById('genderFemale');
+        const genderMale = document.getElementById('genderMale');
+        const roleGenderBadge = document.getElementById('roleGenderBadge');
+        const roleOptions = document.getElementById('roleOptions');
+        const hairLengthOptions = document.getElementById('hairLengthOptions');
+        const hairStyleOptions = document.getElementById('hairStyleOptions');
+        const hairColorOptions = document.getElementById('hairColorOptions');
+        const clothingOptions = document.getElementById('clothingOptions');
+        const attributeOptions = document.getElementById('attributeOptions');
+        
+        // Функция обновления всех опций в зависимости от пола
+        function updateOptionsForGender(gender) {
+            const db = optionsDB[gender];
+            
+            // Обновляем бейдж
+            roleGenderBadge.textContent = gender === 'female' ? 'Женский' : 'Мужской';
+            roleGenderBadge.className = `gender-badge ${gender}`;
+            
+            // Очищаем все контейнеры
+            roleOptions.innerHTML = '';
+            hairLengthOptions.innerHTML = '';
+            hairStyleOptions.innerHTML = '';
+            hairColorOptions.innerHTML = '';
+            clothingOptions.innerHTML = '';
+            attributeOptions.innerHTML = '';
+            
+            // Заполняем роли
+            db.roles.forEach(role => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.category = 'role';
+                btn.dataset.value = role.value;
+                btn.textContent = role.label;
+                btn.addEventListener('click', handleOptionClick);
+                roleOptions.appendChild(btn);
             });
-        });
+            
+            // Заполняем длину волос
+            db.hairLength.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.category = 'hairLength';
+                btn.dataset.value = item.value;
+                btn.textContent = item.label;
+                btn.addEventListener('click', handleOptionClick);
+                hairLengthOptions.appendChild(btn);
+            });
+            
+            // Заполняем прически
+            db.hairStyle.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.category = 'hairStyle';
+                btn.dataset.value = item.value;
+                btn.textContent = item.label;
+                btn.addEventListener('click', handleOptionClick);
+                hairStyleOptions.appendChild(btn);
+            });
+            
+            // Заполняем цвет волос
+            db.hairColor.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.category = 'hairColor';
+                btn.dataset.value = item.value;
+                btn.textContent = item.label;
+                btn.addEventListener('click', handleOptionClick);
+                hairColorOptions.appendChild(btn);
+            });
+            
+            // Заполняем одежду
+            db.clothing.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.category = 'clothing';
+                btn.dataset.value = item.value;
+                btn.textContent = item.label;
+                btn.addEventListener('click', handleOptionClick);
+                clothingOptions.appendChild(btn);
+            });
+            
+            // Заполняем атрибуты
+            db.attribute.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.category = 'attribute';
+                btn.dataset.value = item.value;
+                btn.textContent = item.label;
+                btn.addEventListener('click', handleOptionClick);
+                attributeOptions.appendChild(btn);
+            });
+            
+            // Сбрасываем выделения при смене пола
+            resetSelections();
+        }
+        
+        // Обработчик клика по опциям
+        function handleOptionClick() {
+            const category = this.dataset.category;
+            const value = this.dataset.value;
+            
+            // Для атмосферы можно выбирать несколько
+            if (category === 'atmosphere') {
+                this.classList.toggle('selected');
+                
+                if (this.classList.contains('selected')) {
+                    selections.atmosphere.push(value);
+                } else {
+                    const index = selections.atmosphere.indexOf(value);
+                    if (index > -1) selections.atmosphere.splice(index, 1);
+                }
+            } else {
+                // Для остальных категорий - только один выбор
+                document.querySelectorAll(`.option-btn[data-category="${category}"]`).forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                selections[category] = value;
+            }
+            
+            updatePrompt();
+            updateTags();
+        }
         
         // Функция обновления промта
         function updatePrompt() {
-            let prompt = "Красивая девушка на прозрачном фоне, полный рост. ";
+            const db = optionsDB[currentGender];
+            let prompt = db.base + " на прозрачном фоне, полный рост. ";
             
             // Добавляем роль
             if (selections.role) {
@@ -449,7 +704,7 @@
             
             // Добавляем одежду
             if (selections.clothing) {
-                prompt += "На ней " + selections.clothing + ". ";
+                prompt += "На нем " + selections.clothing + ". ";
             }
             
             // Добавляем атрибуты
@@ -488,15 +743,56 @@
             }
         }
         
+        // Сброс всех выборов
+        function resetSelections() {
+            // Убираем выделение со всех кнопок
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Очищаем объект selections
+            selections.role = null;
+            selections.hairLength = null;
+            selections.hairStyle = null;
+            selections.hairColor = null;
+            selections.clothing = null;
+            selections.attribute = null;
+            selections.atmosphere = [];
+            
+            // Обновляем промт и теги
+            promptDisplay.textContent = 'Выбери параметры персонажа...';
+            selectedTags.innerHTML = '<span class="tag">Пока ничего не выбрано</span>';
+        }
+        
+        // Обработчики выбора пола
+        genderFemale.addEventListener('click', function() {
+            genderFemale.classList.add('selected');
+            genderMale.classList.remove('selected');
+            currentGender = 'female';
+            updateOptionsForGender('female');
+        });
+        
+        genderMale.addEventListener('click', function() {
+            genderMale.classList.add('selected');
+            genderFemale.classList.remove('selected');
+            currentGender = 'male';
+            updateOptionsForGender('male');
+        });
+        
+        // Получаем остальные элементы
+        const promptDisplay = document.getElementById('promptDisplay');
+        const selectedTags = document.getElementById('selectedTags');
+        const copyBtn = document.getElementById('copyBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
         // Копирование в буфер обмена
         copyBtn.addEventListener('click', function() {
             const promptText = promptDisplay.textContent;
             
-            if (promptText !== 'Нажми на кнопки слева, чтобы собрать своего персонажа...') {
+            if (promptText !== 'Выбери пол и параметры персонажа...' && promptText !== 'Выбери параметры персонажа...') {
                 navigator.clipboard.writeText(promptText).then(() => {
                     const originalText = this.textContent;
                     this.textContent = '✅ Скопировано!';
-                    this.style.background = 'linear-gradient(135deg, #00b09b, #96c93d)';
                     
                     setTimeout(() => {
                         this.textContent = originalText;
@@ -511,23 +807,16 @@
         
         // Сброс всех выборов
         resetBtn.addEventListener('click', function() {
-            // Убираем выделение со всех кнопок
-            optionBtns.forEach(btn => {
-                btn.classList.remove('selected');
-            });
-            
-            // Очищаем объект selections
-            selections.role = null;
-            selections.hairLength = null;
-            selections.hairStyle = null;
-            selections.hairColor = null;
-            selections.clothing = null;
-            selections.attribute = null;
-            selections.atmosphere = [];
-            
-            // Обновляем промт и теги
-            promptDisplay.textContent = 'Нажми на кнопки слева, чтобы собрать своего персонажа...';
-            selectedTags.innerHTML = '<span class="tag">Пока ничего не выбрано</span>';
+            resetSelections();
+        });
+        
+        // Инициализация с женским полом по умолчанию
+        genderFemale.classList.add('selected');
+        updateOptionsForGender('female');
+        
+        // Добавляем обработчики для атмосферы (они уже есть в HTML)
+        document.querySelectorAll('#atmosphereOptions .option-btn').forEach(btn => {
+            btn.addEventListener('click', handleOptionClick);
         });
     </script>
 </body>
